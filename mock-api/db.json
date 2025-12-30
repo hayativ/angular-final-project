@@ -700,13 +700,13 @@
       "id": "c39",
       "customerName": "Nurlan B.",
       "agentName": "Agent F",
-      "status": "scheduled",
+      "status": "completed",
       "scheduledAt": "2025-11-30T22:45:00Z",
-      "startedAt": null,
-      "finishedAt": null,
+      "startedAt": "2025-12-30T12:56:30.419Z",
+      "finishedAt": "2025-12-30T12:56:45.600Z",
       "topic": "Chargeback",
       "notes": "Verified identity and updated details.",
-      "updatedAt": "2025-12-26T00:00:00Z"
+      "updatedAt": "2025-12-30T12:56:45.600Z"
     },
     {
       "id": "c352",
@@ -40945,6 +40945,44 @@
           "t": 20,
           "speaker": "agent",
           "text": "I see the ETA changed to tomorrow morning."
+        }
+      ]
+    },
+    {
+      "id": "tr_c39",
+      "callId": "c39",
+      "createdAt": "2025-12-30T12:56:45.600Z",
+      "language": "en",
+      "meta": {
+        "customerName": "Nurlan B.",
+        "agentName": "Agent F",
+        "topic": "Chargeback"
+      },
+      "segments": [
+        {
+          "t": 0,
+          "speaker": "agent",
+          "text": "Hello! This is support. How can I help today?"
+        },
+        {
+          "t": 3,
+          "speaker": "customer",
+          "text": "Hi, I have an issue with my order."
+        },
+        {
+          "t": 10,
+          "speaker": "agent",
+          "text": "Sure, can you describe what happened?"
+        },
+        {
+          "t": 12,
+          "speaker": "customer",
+          "text": "Payment went through but I don’t see the order."
+        },
+        {
+          "t": 12,
+          "speaker": "agent",
+          "text": "Thanks. I will check it and update you."
         }
       ]
     }

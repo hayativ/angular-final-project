@@ -5,7 +5,20 @@
     <span class="label">From (YYYY-MM-DD)</span>
     <input class="input" [formControl]="fromCtrl" placeholder="2025-12-01" />
   </label>
+  <label class="field">
+    <span class="label">To (YYYY-MM-DD)</span>
+    <input class="input" [formControl]="toCtrl" placeholder="2025-12-31" />
+  </label>
+  <div class="quick-range">
+    <span class="label">Quick Range</span>
+    <div class="range-buttons">
+      <button class="btn btn--range" [class.is-active]="activeRange === 'today'" (click)="setQuickRange('today')">Today</button>
+      <button class="btn btn--range" [class.is-active]="activeRange === 'week'" (click)="setQuickRange('week')">This Week</button>
+      <button class="btn btn--range" [class.is-active]="activeRange === 'month'" (click)="setQuickRange('month')">This Month</button>
+    </div>
+  </div>
 </div>
+
 
 @if (res$ | async; as res) { @if (!res) {
 <div class="error">Failed to load calls</div>

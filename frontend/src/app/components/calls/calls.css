@@ -204,3 +204,26 @@
     transform: rotate(360deg);
   }
 }
+
+.quick-range {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.range-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn--range {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.btn--range.is-active {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+

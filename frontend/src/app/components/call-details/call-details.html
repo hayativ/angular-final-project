@@ -1,1 +1,98 @@
-<h1>Call: {{ id$ | async }}</h1>
+<div class="header">
+    <a class="back-link" routerLink="/calls">← Back to Calls</a>
+</div>
+
+@if (call$ | async; as call) {
+@if (!call) {
+<div class="error">Failed to load call details</div>
+} @else {
+<h1 class="page-title">Call: {{ call.id }}</h1>
+
+@if (actionError) {
+<div class="error">{{ actionError }}</div>
+}
+
+<div class="card">
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Status</span>
+            <span class="pill pill--{{ call.status }}">{{ call.status }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Customer</span>
+            <span class="info-value">{{ call.customerName || '—' }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Agent</span>
+            <span class="info-value">{{ call.agentName || '—' }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Topic</span>
+            <span class="info-value">{{ call.topic || '—' }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Scheduled At</span>
+            <span class="info-value">{{ call.scheduledAt | date:'yyyy-MM-dd HH:mm' }}</span>
+        </div>
+        @if (call.startedAt) {
+        <div class="info-item">
+            <span class="info-label">Started At</span>
+            <span class="info-value">{{ call.startedAt | date:'yyyy-MM-dd HH:mm' }}</span>
+        </div>
+        }
+        @if (call.finishedAt) {
+        <div class="info-item">
+            <span class="info-label">Finished At</span>
+            <span class="info-value">{{ call.finishedAt | date:'yyyy-MM-dd HH:mm' }}</span>
+        </div>
+        }
+    </div>
+
+    @if (call.notes) {
+    <div class="notes">
+        <span class="info-label">Notes</span>
+        <p class="notes-text">{{ call.notes }}</p>
+    </div>
+    }
+
+    <div class="actions">
+        @if (call.status === 'scheduled') {
+        <button class="btn btn--primary" (click)="startCall(call)" [disabled]="loading">
+            @if (loading) { Starting... } @else { Start Call }
+        </button>
+        }
+        @if (call.status === 'in_progress') {
+        <button class="btn btn--primary" (click)="finishCall(call)" [disabled]="loading">
+            @if (loading) { Finishing... } @else { Finish Call }
+        </button>
+        }
+        @if (call.status === 'completed') {
+        <span class="completed-badge">✓ Call Completed</span>
+        }
+    </div>
+</div>
+
+@if (transcript$ | async; as transcript) {
+<div class="card transcript-card">
+    <h2 class="section-title">Transcript</h2>
+    <div class="transcript-meta">
+        <span>Language: {{ transcript.language }}</span>
+    </div>
+    <div class="transcript-segments">
+        @for (seg of transcript.segments; track seg.t) {
+        <div class="segment segment--{{ seg.speaker }}">
+            <span class="segment-time">{{ formatTime(seg.t) }}</span>
+            <span class="segment-speaker">{{ seg.speaker === 'agent' ? 'Agent' : 'Customer' }}:</span>
+            <span class="segment-text">{{ seg.text }}</span>
+        </div>
+        }
+    </div>
+</div>
+}
+}
+} @else {
+<div class="loading">
+    <span class="spinner" aria-hidden="true"></span>
+    Loading...
+</div>
+}
